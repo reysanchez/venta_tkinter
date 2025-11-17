@@ -310,8 +310,8 @@ class Inventario(tk.Frame):
         top.focus_set()
         top.lift()
         
-        #ruta = self.rutas(r"icono.ico")
-        #top.iconbitmap(ruta)
+        ruta = self.rutas(r"icono.ico")
+        top.iconbitmap(ruta)
         
         (articulo, precio, costo, stock, image_path) = resultado
         
