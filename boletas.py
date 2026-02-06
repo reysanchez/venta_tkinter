@@ -12,6 +12,8 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 import sys
 import os
+from reportlab.lib.utils import ImageReader
+from PIL import Image
 
 class Boletas(tk.Frame):
     db_name = "database.db"
@@ -181,6 +183,7 @@ class Boletas(tk.Frame):
             c = conn.cursor()
             c.execute("SELECT stock FROM articulos WHERE articulo=?", (producto_seleccionado,))
             stock = c.fetchone()[0]
+            stock = round(float(stock), 6)
             conn.close()
             
             self.label_stock.config(text=f"Stock: {stock}")
@@ -384,7 +387,7 @@ class Boletas(tk.Frame):
                     boleta[7] = datetime.datetime.strptime(boleta[7], "%Y-%m-%d").strftime("%d-%m-%Y")
                     tree.insert("", "end", values=boleta)
                     
-            label_boletas_realizadas = tk.Label(ventana_boletas, text="Boletas Realizadas", font="sans 26 bold", bg="light gray")
+            label_boletas_realizadas = tk.Label(ventana_boletas, text="Notas Realizadas", font="sans 26 bold", bg="light gray")
             label_boletas_realizadas.place(x=350, y=20)
             
             filtro_frame = tk.Frame(ventana_boletas, bg="light gray")
@@ -450,8 +453,27 @@ class Boletas(tk.Frame):
         except sqlite3.Error as e:
             messagebox.showerror("reysanchez", "Error al obtener las boletas:", e)
 
-
     def generar_tiket_pdf(self, total_boleta, cliente):
+        ruta_icono = self.rutas("icono.ico")
+        logo_reader = None
+        try:
+            if ruta_icono and os.path.exists(ruta_icono):
+                pil_img = Image.open(ruta_icono).convert("RGBA")  
+                logo_reader = ImageReader(pil_img)
+        except Exception:
+            logo_reader = None
+
+        if logo_reader:
+            original_canvas_class = canvas.Canvas
+            def Canvas_with_logo(*args, **kwargs):
+                cobj = original_canvas_class(*args, **kwargs)
+                try:
+                    cobj.drawImage(logo_reader, 50, 730, width=50, height=50, mask='auto')
+                except Exception:
+                    pass
+                return cobj
+            canvas.Canvas = Canvas_with_logo
+            
         try:
             if not os.path.exists("facturas"):
                 os.makedirs("facturas")
@@ -466,7 +488,7 @@ class Boletas(tk.Frame):
                         
             c.setFont("Helvetica-Bold", 18)
             c.setFillColor(colors.darkblue)
-            c.drawCentredString(250, 750, "FERRETERIA REY SANCHEZ")
+            c.drawCentredString(250, 750, "FERRETERIA REYSANCHEZ")
             
             c.setFont("Helvetica-Bold", 14)
             c.setFillColor(colors.black)            
@@ -493,12 +515,11 @@ class Boletas(tk.Frame):
             
             c.drawString(50, 600, "Formato de Pago: Contado")            
             c.drawString(50, 580, f"Cliente: {cliente}")
-            c.drawString(50, 560, "Ruc:")
-            c.drawString(50, 540, "Lugar de entrega: Prolongacion San Martin # 327")
+            c.drawString(50, 560, "Lugar de entrega: Prolongacion San Martin # 327")
             
             y_offset = 500
             c.setFont("Helvetica-Bold", 12)
-            c.drawString(50, y_offset, "Codigo")
+            c.drawString(50, y_offset, "Num.")
             c.drawString(100, y_offset, "Producto")
             c.drawString(350, y_offset, "Precio")
             c.drawString(400, y_offset, "Cantidad")
@@ -510,9 +531,14 @@ class Boletas(tk.Frame):
             c.setFont("Helvetica", 12)
             for item in self.productos_seleccionados:
                 tiket, cliente, producto, precio, cantidad, descuento, total, costo, utilidad = item
-                c.drawString(100, y_offset, producto)
+                try:
+                    contador += 1
+                except NameError:
+                    contador = 1
+                c.drawString(50, y_offset, str(contador))
+                c.drawString(80, y_offset, producto)
                 c.drawString(350, y_offset, "S/. {:,.2f}".format(precio))
-                c.drawString(400, y_offset, str("{:,.2f}".format(cantidad)))
+                c.drawString(410, y_offset, str("{:,.2f}".format(cantidad)))
                 c.drawString(460, y_offset, "S/. {:,.2f}".format(descuento))
                 c.drawString(530, y_offset, total)
                 y_offset -= 20
@@ -639,5 +665,5 @@ class Boletas(tk.Frame):
         boton_pagar.place(x=70, y=550, width=180, height=40)
         
         boton_ver_boletas = tk.Button(self)
-        boton_ver_boletas.config(text="VER BOLETAS REALIZADAS", font="sans 14 bold",command=self.ver_boletas_realizadas)
+        boton_ver_boletas.config(text="VER NOTAS REALIZADAS", font="sans 14 bold",command=self.ver_boletas_realizadas)
         boton_ver_boletas.place(x=290, y=550, width=280, height=40)

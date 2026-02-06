@@ -44,7 +44,6 @@ class Reporte(tk.Frame):
     
     def filtrar_articulos(self):
         
-        
         for item in self.tree.get_children():
             self.tree.delete(item)
         
@@ -223,7 +222,6 @@ class Reporte(tk.Frame):
                 utilidad_boletas = c.fetchone()[0]
                 if utilidad_boletas is None:
                     utilidad_boletas = 0.0
-                
                 
                 conn.close()
                 utilidad_mensual = utilidad_boletas 

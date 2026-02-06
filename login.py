@@ -86,7 +86,7 @@ class Login(tk.Frame):
         btn2 = tk.Button(frame1)
         btn2.config(text="REGISTRAR",font="arial 16 bold", command=self.control2)
         btn2.place(x=100, y=500, width=200, height=40)
-    
+        
 class Registro(tk.Frame):
     db_name = "database.db"
     
@@ -149,7 +149,6 @@ class Registro(tk.Frame):
         frame1 = tk.Frame(self, bg="#FFFFFF", highlightbackground="black", highlightthickness=1)
         frame1.place(x=350, y=10, width=400, height=630)
         
-        
         self.logo_image = Image.open("imagenes/reg.jpg")
         self.logo_image = self.logo_image.resize((250, 250))
         self.logo_image = ImageTk.PhotoImage(self.logo_image)
@@ -177,4 +176,3 @@ class Registro(tk.Frame):
         
         btn4 = tk.Button(frame1, text="Regresar",font="arial 16 bold", command=self.control2)
         btn4.place(x=80, y=570, width=240, height=40)
-    

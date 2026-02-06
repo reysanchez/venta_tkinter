@@ -6,9 +6,7 @@ from PIL import Image, ImageTk
 import threading
 import sys
 import os
-
 class Inventario(tk.Frame):
-    
     def __init__(self, padre):
         super().__init__(padre)
         self.widgets()
@@ -128,8 +126,8 @@ class Inventario(tk.Frame):
         top.focus_set()
         top.lift()
         
-        #ruta = self.rutas(r"icono.ico")
-        #top.iconbitmap(ruta)
+        ruta = self.rutas(r"icono.ico")
+        top.iconbitmap(ruta)
         
         tk.Label(top, text="Articulo: ", font="arial 12 bold", bg="light gray").place(x=20, y=20, width=80, height=25)
         entry_articulo = ttk.Entry(top, font="arial 12 bold")
@@ -154,7 +152,7 @@ class Inventario(tk.Frame):
         btnimage.place(x=470, y=260, width=150, height=40)
                     
         def guardar():
-            articulo = entry_articulo.get()
+            articulo = entry_articulo.get().upper()
             precio = entry_precio.get()
             costo = entry_costo.get()
             stock = entry_stock.get()
@@ -165,8 +163,12 @@ class Inventario(tk.Frame):
                             
             try:
                 precio = float(precio)
+                precio = round(float(precio), 2)
                 costo = float(costo)
+                costo = round(float(costo), 2)
                 stock = float(stock)
+                stock = round(float(stock), 6)
+
             except ValueError:
                 messagebox.showerror("reysanchez", "precio, costo y stock deben ser numeros validos")
                 return
@@ -350,7 +352,7 @@ class Inventario(tk.Frame):
         btnimagen.place(x=470, y=260, width=150, height=40)
         
         def guardar():
-            nuevo_articulo = entry_articulo.get()
+            nuevo_articulo = entry_articulo.get().upper()
             precio = entry_precio.get()
             costo = entry_costo.get()
             stock = entry_stock.get()
@@ -361,8 +363,11 @@ class Inventario(tk.Frame):
             
             try:
                 precio = float(precio)
+                precio = round(float(precio), 2)
                 costo = float(costo)
+                costo = round(float(costo), 2)
                 stock = float(stock)
+                stock = round(float(stock), 6)
             except ValueError:
                 messagebox.showerror("reysanchez", "precio, costo y stock deben ser numeros validos")
                 return
@@ -383,8 +388,9 @@ class Inventario(tk.Frame):
             
             messagebox.showinfo("reysanchez", "Articulo editado exitosamente")
             
-        btn_guardar = tk.Button(top, text="GUARDAR", font="arial 12 bold", command=guardar)
-        btn_guardar.place(x=260, y=260, width=150, height=40)
+        btn_guardar = tk.Button(top)
+        btn_guardar.config(text="GUARDAR CAMBIOS", font="arial 10 bold", command=guardar)
+        btn_guardar.place(x=120, y=260, width=150, height=40)
         
     def eliminar_articulo(self):
         selected_item = self.comboboxbuscar.get()
@@ -456,7 +462,7 @@ class Inventario(tk.Frame):
             stock = entry_stock.get()
             
             if not nuevo_articulo or not precio or not costo or not stock:
-                messagebox.showerror("Error", "Todos los campos deben ser completados")
+                messagebox.showerror("reysanchez", " Los campos no deben estar vacios")
                 return
             
             try:
@@ -464,7 +470,7 @@ class Inventario(tk.Frame):
                 costo = float(costo)
                 stock = float(stock)
             except ValueError:
-                messagebox.showerror("Error", "precio, costo y stock deben ser numeros validos")
+                messagebox.showerror("reysanchez", "precio, costo y stock deben ser numeros validos")
         
             if hasattr(self, 'image_path'):
                 image_path = self.image_path
@@ -481,40 +487,8 @@ class Inventario(tk.Frame):
             self.cargar_articulos()
             
             top.destroy()
-            messagebox.showinfo("reysanchez", "Articulo elminado exitosamente")
+            messagebox.showinfo("reysanchez", "Articulo eliminado exitosamente")
 
         btn_eliminar = tk.Button(top)
         btn_eliminar.config(text="ELIMINAR", font="arial 12 bold", fg="red", command=eliminar)
         btn_eliminar.place(x=160, y=200, width=150, height=40)
-        
-    
-                
-                
-            
-        
-        
-        
-                
-                
-                
-                
-                
-                
-                
-                                    
-                
-                
-                
-    
-            
-            
-            
-            
-        
-        
-        
-        
-        
-        
-                                        
-        

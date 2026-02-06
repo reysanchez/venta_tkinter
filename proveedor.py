@@ -221,5 +221,3 @@ class Proveedor(tk.Frame):
                 
         btn_guardar = tk.Button(top_modificar, text="Guardar cambios", command=guardar_modificaciones, font="sans 14 bold")
         btn_guardar.grid(row=5, column=0, columnspan=2, pady=20)
-    
-    

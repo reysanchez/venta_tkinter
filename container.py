@@ -69,8 +69,3 @@ class Container(tk.Frame):
         self.btn_reporte.grid(row=0, column=9, padx=55)
 
         self.buttons = [self.btn_boletas, self.btn_inventario, self.btn_clientes, self.btn_proveedor, self.btn_reporte ]
-            
-    
-            
-    
-    
