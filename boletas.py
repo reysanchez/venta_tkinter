@@ -6,10 +6,10 @@ import datetime
 import threading
 from reportlab.lib.pagesizes import letter
 from reportlab.lib import colors
-from reportlab.lib.units import inch
+#from reportlab.lib.units import inch
 from reportlab.pdfgen import canvas
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
+#from reportlab.pdfbase import pdfmetrics
+#from reportlab.pdfbase.ttfonts import TTFont
 import sys
 import os
 from reportlab.lib.utils import ImageReader
@@ -310,7 +310,7 @@ class Boletas(tk.Frame):
         current_producto = item_values[2]
         current_cantidad = item_values[4]
         
-        new_cantidad = simpledialog.askinteger("reysanchez", "ingrese la nueva cantidad:", initialvalue=current_cantidad)
+        new_cantidad = simpledialog.askfloat("reysanchez", "ingrese la nueva cantidad:", initialvalue=current_cantidad)
         
         if new_cantidad is not None:
             try:
